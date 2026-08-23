@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FinalCTA } from "@/components/site/sections";
-import { cityList, comingSoonCities } from "@/data/site";
+import { cityList, comingSoonCities, isFilled } from "@/data/site";
 
 export const Route = createFileRoute("/zones-intervention")({
   head: () =>
@@ -31,7 +31,8 @@ function Page() {
               <h2 className="text-xl font-bold text-navy">{c.name}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{c.quartiers}</p>
               <p className="mt-3 text-sm text-muted-foreground">
-                Téléphone : <strong className="text-navy">{c.phone}</strong> — {c.hours}
+                Téléphone : <strong className="text-navy">{c.phone}</strong>
+                {isFilled(c.hours) ? ` — ${c.hours}` : ""}
               </p>
               <Link
                 to="/$city"

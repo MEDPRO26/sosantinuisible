@@ -24,6 +24,8 @@ export const site = {
   },
   description:
     "SOS Antinuisibles accompagne les particuliers et les professionnels à Rabat pour identifier, traiter et prévenir les problèmes de nuisibles.",
+  /** Set to true when the site is ready to appear in Google. */
+  allowSearchIndexing: false,
 } as const;
 
 /** True when a field has a real value, not a [PLACEHOLDER]. */

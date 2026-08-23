@@ -89,6 +89,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_MA" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(!site.allowSearchIndexing
+        ? [
+            { name: "robots", content: "noindex, nofollow" },
+            { name: "googlebot", content: "noindex, nofollow" },
+          ]
+        : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

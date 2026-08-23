@@ -6,7 +6,7 @@ import { FaqAccordion } from "@/components/site/faq-accordion";
 import { FinalCTA, ProcessSteps } from "@/components/site/sections";
 import { WhatsAppButton, CallButton } from "@/components/site/cta-buttons";
 import { cities, cityOnlyPages, type CityContent } from "@/data/cities";
-import { launchedCityByPath } from "@/data/site";
+import { isFilled, launchedCityByPath } from "@/data/site";
 import { serviceBySlug } from "@/data/services";
 import rabatImg from "@/assets/deratisation-desinsectisation-appartements-rabat.jpg";
 import casaImg from "@/assets/deratisation-desinsectisation-casablanca.jpg";
@@ -257,8 +257,18 @@ function Page() {
             <p className="mt-2 text-sm text-muted-foreground">{c.info.quartiers}</p>
             <p className="mt-4 text-sm text-muted-foreground">
               Téléphone {c.info.name} : <strong className="text-navy">{c.info.phone}</strong>
-              <br />
-              Adresse : {c.info.address} — Horaires : {c.info.hours}
+              {isFilled(c.info.address) ? (
+                <>
+                  <br />
+                  Adresse : {c.info.address}
+                </>
+              ) : null}
+              {isFilled(c.info.hours) ? (
+                <>
+                  <br />
+                  Horaires : {c.info.hours}
+                </>
+              ) : null}
             </p>
           </div>
         </div>

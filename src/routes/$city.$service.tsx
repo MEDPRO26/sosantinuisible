@@ -6,7 +6,7 @@ import { FinalCTA, ProcessSteps } from "@/components/site/sections";
 import { WhatsAppButton, CallButton } from "@/components/site/cta-buttons";
 import { cities, isCitySlug, cityOnlyPages, type CityServiceContent } from "@/data/cities";
 import { serviceBySlug, type Service } from "@/data/services";
-import type { CityInfo } from "@/data/site";
+import { isFilled, type CityInfo } from "@/data/site";
 import inspection from "@/assets/inspection-desinsectisation-cuisine-professionnelle-rabat.jpg";
 
 export const Route = createFileRoute("/$city/$service")({
@@ -120,8 +120,8 @@ function Page() {
           <h2 className="text-2xl font-bold text-navy">Zones desservies à {info.name}</h2>
           <p className="mt-3 text-sm text-muted-foreground">{info.quartiers}</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Téléphone {info.name} : <strong className="text-navy">{info.phone}</strong> — Horaires :{" "}
-            {info.hours}
+            Téléphone {info.name} : <strong className="text-navy">{info.phone}</strong>
+            {isFilled(info.hours) ? ` — Horaires : ${info.hours}` : ""}
           </p>
         </div>
       </section>

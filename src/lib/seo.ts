@@ -29,6 +29,12 @@ export function pageMeta({
   const meta = [
     { title },
     { name: "description", content: description },
+    ...(!site.allowSearchIndexing
+      ? [
+          { name: "robots", content: "noindex, nofollow" },
+          { name: "googlebot", content: "noindex, nofollow" },
+        ]
+      : []),
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: type },

@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { services, pests, type Service } from "@/data/services";
-import { cityList, comingSoonCities } from "@/data/site";
+import { cityList, comingSoonCities, isFilled } from "@/data/site";
 import { WhatsAppButton, CallButton } from "./cta-buttons";
 import { useCity } from "@/components/city-context";
 import rabatImg from "@/assets/deratisation-desinsectisation-appartements-rabat.jpg";
@@ -302,7 +302,7 @@ export function FinalCTA({ city }: { city?: "rabat" | "casablanca" }) {
               <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
                 <li>• Ville : {target.name}</li>
                 <li>• Téléphone : {target.phone}</li>
-                <li>• Horaires : {target.hours}</li>
+                {isFilled(target.hours) ? <li>• Horaires : {target.hours}</li> : null}
               </ul>
             </div>
             <div className="flex flex-col justify-center gap-2">

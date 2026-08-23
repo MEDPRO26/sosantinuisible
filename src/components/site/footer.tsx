@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
-import { LOGO_URL, cityList, site } from "@/data/site";
+import { LOGO_URL, cityList, isFilled, site } from "@/data/site";
 import { services } from "@/data/services";
 
 const legal = [
@@ -34,10 +34,12 @@ export function Footer() {
               Actualité
             </Link>
           </p>
-          <p className="mt-3 text-sm text-navy-foreground/75">
-            <Mail className="mr-2 inline h-4 w-4" aria-hidden />
-            {site.email}
-          </p>
+          {isFilled(site.email) ? (
+            <p className="mt-3 text-sm text-navy-foreground/75">
+              <Mail className="mr-2 inline h-4 w-4" aria-hidden />
+              {site.email}
+            </p>
+          ) : null}
         </div>
 
         <div>
@@ -83,12 +85,16 @@ export function Footer() {
                   <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {c.name}
                 </a>
               </li>
-              <li className="inline-flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.address}
-              </li>
-              <li className="inline-flex items-start gap-2">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.hours}
-              </li>
+              {isFilled(c.address) ? (
+                <li className="inline-flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.address}
+                </li>
+              ) : null}
+              {isFilled(c.hours) ? (
+                <li className="inline-flex items-start gap-2">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.hours}
+                </li>
+              ) : null}
               <li>
                 <Link
                   to="/$city"
