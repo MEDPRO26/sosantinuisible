@@ -12,7 +12,7 @@ const blocks: { h2: string; items: string[] }[] = [
   {
     "h2": "Éditeur du site",
     "items": [
-      "SOS Antinuisibles — [ADRESSE RABAT]. Téléphone Rabat : 0680015903. Email : [EMAIL]."
+      "SOS Antinuisibles - [ADRESSE RABAT]. Téléphone Rabat : 0680015903. Email : [EMAIL]."
     ]
   },
   {

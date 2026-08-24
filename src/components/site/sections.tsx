@@ -12,8 +12,10 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { services, pests, type Service } from "@/data/services";
-import { cityList, comingSoonCities, isFilled } from "@/data/site";
+import { cityList, comingSoonCities, isFilled, type LaunchedCitySlug } from "@/data/site";
 import { WhatsAppButton, CallButton } from "./cta-buttons";
+import { ServiceLink } from "./service-link";
+import { localizedServiceParam } from "@/lib/city-urls";
 import { useCity } from "@/components/city-context";
 import rabatImg from "@/assets/deratisation-desinsectisation-appartements-rabat.jpg";
 import casaImg from "@/assets/deratisation-desinsectisation-casablanca.jpg";
@@ -52,7 +54,7 @@ function CityCover({
           src={src}
           alt={
             comingSoon
-              ? `Dératisation et désinsectisation à ${name} — ouverture prochaine`
+              ? `Dératisation et désinsectisation à ${name} - ouverture prochaine`
               : `Dératisation et désinsectisation à ${name}`
           }
           width={1200}
@@ -146,25 +148,42 @@ export function ProcessSteps({ title = "Comment fonctionne l'intervention ?" }: 
 
 /* ---------------- Cartes ---------------- */
 
-export function ServiceCard({ service, city }: { service: Service; city?: "rabat" | "casablanca" }) {
-  const to = city ? "/$city/$service" : "/services/$slug";
-  const params = city ? { city, service: service.slug } : { slug: service.slug };
-  return (
-    <Link
-      to={to}
-      params={params as never}
-      className="group flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-shadow hover:shadow-lift"
-    >
+export function ServiceCard({ service, city }: { service: Service; city?: LaunchedCitySlug }) {
+  const inner = (
+    <>
       <h3 className="text-base font-bold text-navy">
         {service.name}
-        {city && <span className="text-local"> — {city === "rabat" ? "Rabat" : "Casablanca"}</span>}
+        {city && (
+          <span className="text-local"> - {cityList.find((c) => c.slug === city)?.name}</span>
+        )}
       </h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.short}</p>
       <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-orange">
         En savoir plus
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
       </span>
-    </Link>
+    </>
+  );
+
+  const className =
+    "group flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-shadow hover:shadow-lift";
+
+  if (city) {
+    return (
+      <Link
+        to="/$city"
+        params={{ city: localizedServiceParam(service.slug, city) }}
+        className={className}
+      >
+        {inner}
+      </Link>
+    );
+  }
+
+  return (
+    <ServiceLink slug={service.slug} className={className}>
+      {inner}
+    </ServiceLink>
   );
 }
 
@@ -179,17 +198,16 @@ export function PestGrid() {
         </p>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {pests.map((p) => (
-            <Link
+            <ServiceLink
               key={p.slug}
-              to="/services/$slug"
-              params={{ slug: p.slug }}
+              slug={p.slug}
               className="rounded-xl border border-border bg-card p-4 text-center shadow-card transition-colors hover:border-orange"
             >
               <span className="text-2xl" aria-hidden>
                 {p.emoji}
               </span>
               <span className="mt-2 block text-sm font-semibold text-navy">{p.name}</span>
-            </Link>
+            </ServiceLink>
           ))}
         </div>
       </div>
@@ -203,8 +221,8 @@ export function CityCards() {
       <div className="container-page">
         <h2 className="text-2xl font-bold text-navy sm:text-3xl">Nos zones d'intervention</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          SOS Antinuisibles intervient actuellement à Rabat. Des agences à Casablanca, Marrakech et
-          Agadir ouvriront prochainement.
+          SOS Antinuisibles intervient actuellement à Rabat et Agadir. Des agences à Casablanca et
+          Marrakech ouvriront prochainement.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {cityList.map((c) => (
@@ -220,9 +238,11 @@ export function CityCards() {
                   SOS Antinuisibles <span className="text-local">{c.name}</span>
                 </h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">
-                  Dératisation, désinsectisation et désinfection à {c.name} — {c.quartiers}
+                  Dératisation, désinsectisation et désinfection à {c.name} - {c.quartiers}
                 </p>
-                <p className="mt-3 text-sm font-semibold text-orange">{c.phone}</p>
+                <p className="mt-3 text-sm font-semibold text-orange">
+                  {isFilled(c.phone) ? c.phone : "Devis sur demande"}
+                </p>
               </div>
             </Link>
           ))}
@@ -267,14 +287,24 @@ export function WhatsAppSection() {
               </p>
             </div>
             <div className="flex flex-col gap-2">
-              {cityList.map((c) => (
-                <WhatsAppButton
-                  key={c.slug}
-                  city={c}
-                  label={`WhatsApp ${c.name} — ${c.phone}`}
-                  className="w-full"
-                />
-              ))}
+              {cityList.map((c) =>
+                isFilled(c.whatsappHref) ? (
+                  <WhatsAppButton
+                    key={c.slug}
+                    city={c}
+                    label={`WhatsApp ${c.name}${c.phone ? ` - ${c.phone}` : ""}`}
+                    className="w-full"
+                  />
+                ) : (
+                  <Link
+                    key={c.slug}
+                    to="/demande-devis"
+                    className="inline-flex w-full items-center justify-center rounded-lg bg-whatsapp px-5 py-3 text-sm font-semibold text-navy-foreground"
+                  >
+                    Devis {c.name}
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -283,9 +313,9 @@ export function WhatsAppSection() {
   );
 }
 
-export function FinalCTA({ city }: { city?: "rabat" | "casablanca" }) {
+export function FinalCTA({ city }: { city?: LaunchedCitySlug }) {
   const { city: current } = useCity();
-  const target = city ? cityList.find((c) => c.slug === city)! : current;
+  const target = city ? cityList.find((c) => c.slug === city) : current;
   return (
     <section className="section bg-surface">
       <div className="container-page">
@@ -293,17 +323,23 @@ export function FinalCTA({ city }: { city?: "rabat" | "casablanca" }) {
           <div className="grid gap-6 lg:grid-cols-2">
             <div>
               <h2 className="text-2xl font-bold text-navy sm:text-3xl">
-                Demandez votre devis {city ? `à ${target.name}` : ""}
+                Demandez votre devis {target ? `à ${target.name}` : "au Maroc"}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Indiquez votre ville, le type de local et le nuisible observé. Notre équipe vous
                 répond et organise l'intervention adaptée à votre situation.
               </p>
-              <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
-                <li>• Ville : {target.name}</li>
-                <li>• Téléphone : {target.phone}</li>
-                {isFilled(target.hours) ? <li>• Horaires : {target.hours}</li> : null}
-              </ul>
+              {target ? (
+                <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+                  <li>• Ville : {target.name}</li>
+                  {isFilled(target.phone) ? <li>• Téléphone : {target.phone}</li> : null}
+                  {isFilled(target.hours) ? <li>• Horaires : {target.hours}</li> : null}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Interventions actuellement à Rabat et Agadir.
+                </p>
+              )}
             </div>
             <div className="flex flex-col justify-center gap-2">
               <Link
@@ -327,7 +363,7 @@ export function ServicesGrid({
   title = "Nos services",
   slugs,
 }: {
-  city?: "rabat" | "casablanca";
+  city?: LaunchedCitySlug;
   title?: string;
   slugs?: string[];
 }) {

@@ -27,7 +27,7 @@ function Page() {
           organise l'intervention adaptée. Le devis est établi sur demande, sans engagement.
         </p>
         <div className="mt-8">
-          <QuoteForm defaultCity={city.name} />
+          <QuoteForm defaultCity={city?.name} />
         </div>
       </section>
     </>

@@ -4,7 +4,8 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { FinalCTA, ProcessSteps } from "@/components/site/sections";
 import { serviceBySlug, services, type Service } from "@/data/services";
-import { cityList } from "@/data/site";
+import { cityList, comingSoonCities } from "@/data/site";
+import { localizedServiceParam } from "@/lib/city-urls";
 import inspection from "@/assets/inspection-desinsectisation-cuisine-professionnelle-rabat.jpg";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -63,17 +64,33 @@ function Page() {
             >
               Demander un devis
             </Link>
-            {s.localized &&
-              cityList.map((c) => (
-                <Link
-                  key={c.slug}
-                  to="/$city/$service"
-                  params={{ city: c.slug, service: s.slug }}
-                  className="rounded-lg border border-border px-5 py-3 text-sm font-semibold text-navy"
-                >
-                  {s.name} à {c.name}
-                </Link>
-              ))}
+            {s.localized && (
+              <div className="mt-4 w-full">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Choisissez une ville
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {cityList.map((c) => (
+                    <Link
+                      key={c.slug}
+                      to="/$city"
+                      params={{ city: localizedServiceParam(s.slug, c.slug) }}
+                      className="rounded-lg border border-border px-5 py-3 text-sm font-semibold text-navy hover:border-orange"
+                    >
+                      {s.name} à {c.name}
+                    </Link>
+                  ))}
+                  {comingSoonCities.map((c) => (
+                    <span
+                      key={c.slug}
+                      className="rounded-lg border border-dashed border-border px-5 py-3 text-sm font-semibold text-muted-foreground"
+                    >
+                      {c.name} - Prochainement
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
         <img

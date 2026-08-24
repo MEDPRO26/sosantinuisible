@@ -2,6 +2,7 @@ import { publishedPosts } from "./blog";
 import { cities } from "./cities";
 import { services } from "./services";
 import { cityList, site } from "./site";
+import { localizedServicePath } from "@/lib/city-urls";
 
 export type SitemapEntry = {
   path: string;
@@ -50,7 +51,7 @@ export function getSitemapEntries(): SitemapEntry[] {
     if (!content) continue;
     for (const slug of Object.keys(content.services)) {
       entries.push({
-        path: `/${city.slug}/${slug}`,
+        path: localizedServicePath(slug, city.slug),
         priority: 0.8,
         changefreq: "monthly",
       });

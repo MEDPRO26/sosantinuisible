@@ -1,35 +1,60 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { cityInfo, defaultCity, isCityLaunched, type CityInfo, type CitySlug } from "@/data/site";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { launchedCityByPath, cityInfo, isCityLaunched, type CityInfo, type CitySlug, type LaunchedCitySlug } from "@/data/site";
+import { cityNavigationTarget, isCityScopedPath, parseLocalizedServicePath } from "@/lib/city-urls";
 
 type CityCtx = {
-  city: CityInfo;
-  citySlug: CitySlug;
-  setCity: (slug: CitySlug) => void;
+  city: CityInfo | null;
+  citySlug: LaunchedCitySlug | null;
+  setCity: (slug: CitySlug | null) => void;
+  goToCity: (slug: CitySlug | null) => void;
 };
 
 const Ctx = createContext<CityCtx | null>(null);
 
-const STORAGE_KEY = "sos-ville";
-
 export function CityProvider({ children }: { children: ReactNode }) {
-  const [citySlug, setCitySlug] = useState<CitySlug>(defaultCity.slug);
+  const [citySlug, setCitySlug] = useState<LaunchedCitySlug | null>(null);
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isCityLaunched(stored)) setCitySlug(stored);
-  }, []);
+    const segment = pathname.replace(/^\//, "").split("/")[0] ?? "";
+    const fromLanding = launchedCityByPath(segment);
+    const fromService = parseLocalizedServicePath(segment)?.city;
+    const next = fromLanding ?? fromService;
+    if (!next) return;
+    setCitySlug(next);
+  }, [pathname]);
 
   const value = useMemo<CityCtx>(
     () => ({
-      city: cityInfo[citySlug],
+      city: citySlug ? cityInfo[citySlug] : null,
       citySlug,
       setCity: (slug) => {
+        if (slug === null) {
+          setCitySlug(null);
+          return;
+        }
         if (!isCityLaunched(slug)) return;
         setCitySlug(slug);
-        window.localStorage.setItem(STORAGE_KEY, slug);
+      },
+      goToCity: (slug) => {
+        if (slug === null) {
+          setCitySlug(null);
+          if (isCityScopedPath(pathname)) {
+            void navigate({ to: "/" });
+          }
+          return;
+        }
+        if (!isCityLaunched(slug)) return;
+        setCitySlug(slug);
+        const target = cityNavigationTarget(pathname, slug);
+        if (pathname.replace(/\/$/, "") !== `/${target.params.city}`) {
+          void navigate(target);
+        }
       },
     }),
-    [citySlug],
+    [citySlug, navigate, pathname],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

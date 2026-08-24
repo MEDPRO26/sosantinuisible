@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { cityList, localTypes, pestOptions, urgencyOptions } from "@/data/site";
+import { cityList, isFilled, localTypes, pestOptions, urgencyOptions } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { quoteMessage, quoteSchema } from "@/lib/quote-schema";
 import { sendQuoteRequest } from "@/server/send-quote";
@@ -46,30 +46,39 @@ export function QuoteForm({ defaultCity }: { defaultCity?: string }) {
   };
 
   if (sent) {
-    const city = cityList.find((c) => c.name === sent.ville) ?? cityList[0];
+    const city =
+      cityList.find((c) => c.name.toLowerCase() === sent.ville.toLowerCase()) ??
+      cityList.find((c) => isFilled(c.whatsapp)) ??
+      cityList[0];
+    const canWhatsapp = city && isFilled(city.whatsapp);
+    const canCall = city && isFilled(city.phoneHref);
     return (
       <div className="rounded-2xl border border-local/30 bg-local/5 p-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-local" aria-hidden />
         <h2 className="mt-3 text-xl font-bold text-navy">Votre demande a bien été envoyée</h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
           Nous vous recontactons rapidement. Pour joindre une photo du nuisible, continuez sur
-          WhatsApp. Vous pouvez aussi appeler notre équipe de {city.name}.
+          WhatsApp{city ? ` ou contactez notre équipe de ${city.name}` : ""}.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <a
-            href={`https://wa.me/${city.whatsapp}?text=${encodeURIComponent(sent.message)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-whatsapp px-5 py-3 text-sm font-semibold text-navy-foreground"
-          >
-            Continuer sur WhatsApp
-          </a>
-          <a
-            href={city.phoneHref}
-            className="rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
-          >
-            Appeler {city.name} — {city.phone}
-          </a>
+          {canWhatsapp ? (
+            <a
+              href={`https://wa.me/${city.whatsapp}?text=${encodeURIComponent(sent.message)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-whatsapp px-5 py-3 text-sm font-semibold text-navy-foreground"
+            >
+              Continuer sur WhatsApp
+            </a>
+          ) : null}
+          {canCall ? (
+            <a
+              href={city.phoneHref}
+              className="rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
+            >
+              Appeler {city.name} - {city.phone}
+            </a>
+          ) : null}
         </div>
         <button
           type="button"
@@ -123,8 +132,8 @@ export function QuoteForm({ defaultCity }: { defaultCity?: string }) {
             className={field}
             autoComplete="address-level2"
             maxLength={80}
-            defaultValue={defaultCity ?? cityList[0]?.name ?? ""}
-            placeholder="Ex. Rabat"
+            placeholder="Ex. Rabat ou Agadir"
+            defaultValue={defaultCity ?? ""}
           />
           <FieldError message={errors.ville} />
         </div>

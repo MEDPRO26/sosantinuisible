@@ -5,13 +5,14 @@ import { cityList } from "@/data/site";
 import { cities, cityOnlyPages } from "@/data/cities";
 import { serviceBySlug, services } from "@/data/services";
 import { publishedPosts } from "@/data/blog";
+import { localizedServiceParam } from "@/lib/city-urls";
 
 export const Route = createFileRoute("/plan-du-site")({
   head: () => ({
     ...pageMeta({
       title: "Plan du site | SOS Antinuisibles",
       description:
-        "Plan du site SOS Antinuisibles : pages, services, interventions à Rabat, blog et informations légales.",
+        "Plan du site SOS Antinuisibles : pages, services, interventions à Rabat et Agadir, actualité et informations légales.",
       path: "/plan-du-site",
     }),
     scripts: [
@@ -56,7 +57,7 @@ function Page() {
         <h1 className="text-3xl font-extrabold text-navy sm:text-4xl">Plan du site</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Retrouvez l'ensemble des pages publiques de SOS Antinuisibles : services, interventions à
-          Rabat, conseils et informations légales.
+          Rabat et Agadir, conseils et informations légales.
         </p>
 
         <section className="mt-10">
@@ -102,8 +103,8 @@ function Page() {
                   return (
                     <li key={slug}>
                       <Link
-                        to="/$city/$service"
-                        params={{ city: c.slug, service: slug }}
+                        to="/$city"
+                        params={{ city: localizedServiceParam(slug, c.slug) }}
                         className={linkClass}
                       >
                         {label} à {c.name}

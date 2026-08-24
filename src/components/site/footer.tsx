@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
 import { LOGO_URL, cityList, isFilled, site } from "@/data/site";
 import { services } from "@/data/services";
+import { ServiceLink } from "@/components/site/service-link";
+import { localizedServiceParam } from "@/lib/city-urls";
 
 const legal = [
   { label: "Politique de confidentialité", to: "/politique-confidentialite" },
@@ -13,7 +15,7 @@ const legal = [
 export function Footer() {
   return (
     <footer className="mt-16 surface-navy pb-24 pt-14 lg:pb-10">
-      <div className="container-page grid gap-10 lg:grid-cols-3">
+      <div className="container-page grid gap-10 lg:grid-cols-4">
         <div>
           <img
             src={LOGO_URL}
@@ -47,13 +49,9 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {services.slice(0, 9).map((s) => (
               <li key={s.slug}>
-                <Link
-                  to="/services/$slug"
-                  params={{ slug: s.slug }}
-                  className="text-navy-foreground/80 hover:text-orange"
-                >
+                <ServiceLink slug={s.slug} className="text-navy-foreground/80 hover:text-orange">
                   {s.name}
-                </Link>
+                </ServiceLink>
               </li>
             ))}
             <li>
@@ -70,21 +68,25 @@ export function Footer() {
               SOS Antinuisibles <span className="text-local">{c.name}</span>
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-navy-foreground/80">
-              <li>
-                <a href={c.phoneHref} className="inline-flex items-center gap-2 hover:text-orange">
-                  <Phone className="h-4 w-4" aria-hidden /> {c.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={c.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-orange"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {c.name}
-                </a>
-              </li>
+              {isFilled(c.phone) ? (
+                <li>
+                  <a href={c.phoneHref} className="inline-flex items-center gap-2 hover:text-orange">
+                    <Phone className="h-4 w-4" aria-hidden /> {c.phone}
+                  </a>
+                </li>
+              ) : null}
+              {isFilled(c.whatsappHref) ? (
+                <li>
+                  <a
+                    href={c.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-orange"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp {c.name}
+                  </a>
+                </li>
+              ) : null}
               {isFilled(c.address) ? (
                 <li className="inline-flex items-start gap-2">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.address}
@@ -106,8 +108,8 @@ export function Footer() {
               </li>
               <li className="pt-1">
                 <Link
-                  to="/$city/$service"
-                  params={{ city: c.slug, service: "deratisation" }}
+                  to="/$city"
+                  params={{ city: localizedServiceParam("deratisation", c.slug) }}
                   className="hover:text-orange"
                 >
                   Dératisation {c.name}
@@ -115,8 +117,8 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/$city/$service"
-                  params={{ city: c.slug, service: "desinsectisation" }}
+                  to="/$city"
+                  params={{ city: localizedServiceParam("desinsectisation", c.slug) }}
                   className="hover:text-orange"
                 >
                   Désinsectisation {c.name}
@@ -124,8 +126,8 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/$city/$service"
-                  params={{ city: c.slug, service: "desinfection" }}
+                  to="/$city"
+                  params={{ city: localizedServiceParam("desinfection", c.slug) }}
                   className="hover:text-orange"
                 >
                   Désinfection {c.name}
@@ -138,7 +140,7 @@ export function Footer() {
 
       <div className="container-page mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-navy-foreground/70 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} SOS Antinuisibles — {site.domain}
+          © {new Date().getFullYear()} SOS Antinuisibles - {site.domain}
         </p>
         <ul className="flex flex-wrap gap-4">
           {legal.map((l) => (

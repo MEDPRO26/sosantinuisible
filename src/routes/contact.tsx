@@ -7,9 +7,9 @@ import { cityList, isFilled, site } from "@/data/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     ...pageMeta({
-      title: "Contact | SOS Antinuisibles Rabat",
+      title: "Contact | SOS Antinuisibles",
       description:
-        "Contactez SOS Antinuisibles à Rabat (0680015903) par téléphone, WhatsApp ou formulaire pour une intervention antinuisibles.",
+        "Contactez SOS Antinuisibles à Rabat et Agadir par téléphone, WhatsApp ou formulaire pour une intervention antinuisibles.",
       path: "/contact",
     }),
     scripts: [
@@ -43,23 +43,29 @@ function Page() {
                   SOS Antinuisibles <span className="text-local">{c.name}</span>
                 </h2>
                 <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                  <li>
-                    Téléphone :{" "}
-                    <a href={c.phoneHref} className="font-semibold text-orange">
-                      {c.phone}
-                    </a>
-                  </li>
-                  <li>
-                    WhatsApp :{" "}
-                    <a
-                      href={c.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-orange"
-                    >
-                      Envoyer une photo
-                    </a>
-                  </li>
+                  {isFilled(c.phone) ? (
+                    <li>
+                      Téléphone :{" "}
+                      <a href={c.phoneHref} className="font-semibold text-orange">
+                        {c.phone}
+                      </a>
+                    </li>
+                  ) : null}
+                  {isFilled(c.whatsappHref) ? (
+                    <li>
+                      WhatsApp :{" "}
+                      <a
+                        href={c.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-orange"
+                      >
+                        Envoyer une photo
+                      </a>
+                    </li>
+                  ) : (
+                    <li>Devis sur demande via le formulaire.</li>
+                  )}
                   {isFilled(c.address) ? <li>Adresse : {c.address}</li> : null}
                   {isFilled(c.hours) ? <li>Horaires : {c.hours}</li> : null}
                   <li>Zones : {c.quartiers}</li>

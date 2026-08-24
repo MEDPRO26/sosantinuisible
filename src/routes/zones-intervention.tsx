@@ -9,7 +9,7 @@ export const Route = createFileRoute("/zones-intervention")({
     pageMeta({
       title: "Zones d'intervention | SOS Antinuisibles",
       description:
-        "Nos équipes interviennent à Rabat. Des agences SOS Antinuisibles à Casablanca, Marrakech et Agadir ouvriront prochainement.",
+        "Nos équipes interviennent à Rabat et Agadir. Des agences SOS Antinuisibles à Casablanca et Marrakech ouvriront prochainement.",
       path: "/zones-intervention",
     }),
   component: Page,
@@ -22,8 +22,8 @@ function Page() {
       <section className="container-page section">
         <h1 className="text-3xl font-extrabold text-navy sm:text-4xl">Nos zones d'intervention</h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Notre équipe intervient à Rabat et dans sa périphérie. Des agences à Casablanca, Marrakech
-          et Agadir sont en préparation.
+          Notre équipe intervient à Rabat et Agadir. Des agences à Casablanca et Marrakech sont en
+          préparation.
         </p>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {cityList.map((c) => (
@@ -31,8 +31,14 @@ function Page() {
               <h2 className="text-xl font-bold text-navy">{c.name}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{c.quartiers}</p>
               <p className="mt-3 text-sm text-muted-foreground">
-                Téléphone : <strong className="text-navy">{c.phone}</strong>
-                {isFilled(c.hours) ? ` — ${c.hours}` : ""}
+                {isFilled(c.phone) ? (
+                  <>
+                    Téléphone : <strong className="text-navy">{c.phone}</strong>
+                    {isFilled(c.hours) ? ` - ${c.hours}` : ""}
+                  </>
+                ) : (
+                  "Devis sur demande"
+                )}
               </p>
               <Link
                 to="/$city"

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageMeta, jsonLd, faqLd, websiteLd, breadcrumbLd } from "@/lib/seo";
-import { cityList, site } from "@/data/site";
+import { cityList, comingSoonCities, site } from "@/data/site";
 import { mainServices, services } from "@/data/services";
 import {
   TrustBar,
@@ -13,12 +13,13 @@ import {
 } from "@/components/site/sections";
 import { WhatsAppButton } from "@/components/site/cta-buttons";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { ServiceLink } from "@/components/site/service-link";
 import heroImg from "@/assets/desinsectisation-cafards-technicien-rabat.webp";
 
 const homeFaq = [
   {
     q: "Dans quelles villes intervenez-vous ?",
-    a: "Nos interventions couvrent actuellement Rabat. Des agences à Casablanca, Marrakech et Agadir ouvriront prochainement.",
+    a: "Nos interventions couvrent actuellement Rabat et Agadir. Des agences à Casablanca et Marrakech ouvriront prochainement.",
   },
   {
     q: "Comment obtenir un devis ?",
@@ -41,9 +42,9 @@ const homeFaq = [
 export const Route = createFileRoute("/")({
   head: () => ({
     ...pageMeta({
-      title: "SOS Antinuisibles | Dératisation et désinsectisation à Rabat",
+      title: "SOS Antinuisibles | Dératisation et désinsectisation au Maroc",
       description:
-        "SOS Antinuisibles : dératisation, désinsectisation et désinfection à Rabat pour particuliers et professionnels. Devis sur demande, photo via WhatsApp.",
+        "SOS Antinuisibles : dératisation, désinsectisation et désinfection au Maroc (Rabat et Agadir) pour particuliers et professionnels. Devis sur demande, photo via WhatsApp.",
       path: "/",
     }),
     scripts: [
@@ -63,7 +64,7 @@ function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">
               <span className="h-2 w-2 rounded-full bg-local" aria-hidden />
-              Rabat
+              Maroc
             </p>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
               Dératisation, désinsectisation et désinfection au Maroc
@@ -82,7 +83,7 @@ function Home() {
             </div>
             <div className="mt-6">
               <p className="text-xs font-semibold uppercase tracking-wide text-navy-foreground/60">
-                {cityList.length > 1 ? "Sélectionnez votre ville" : "Zone d'intervention"}
+                Choisissez une ville
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {cityList.map((c) => (
@@ -94,6 +95,14 @@ function Home() {
                   >
                     Interventions à <span className="text-local">{c.name}</span>
                   </Link>
+                ))}
+                {comingSoonCities.map((c) => (
+                  <span
+                    key={c.slug}
+                    className="rounded-lg border border-dashed border-white/20 px-4 py-2.5 text-sm font-semibold text-navy-foreground/70"
+                  >
+                    {c.name} <span className="text-orange">- Prochainement</span>
+                  </span>
                 ))}
               </div>
             </div>
@@ -126,20 +135,19 @@ function Home() {
           </div>
 
           <h3 className="mt-10 text-lg font-bold text-navy">Traitements spécialisés</h3>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {services
-              .filter((s) => s.group !== "principal")
-              .map((s) => (
-                <Link
-                  key={s.slug}
-                  to="/services/$slug"
-                  params={{ slug: s.slug }}
-                  className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-navy hover:border-orange"
-                >
-                  {s.name}
-                </Link>
-              ))}
-          </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {services
+                  .filter((s) => s.group !== "principal")
+                  .map((s) => (
+                    <ServiceLink
+                      key={s.slug}
+                      slug={s.slug}
+                      className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-navy hover:border-orange"
+                    >
+                      {s.name}
+                    </ServiceLink>
+                  ))}
+              </div>
         </div>
       </section>
 

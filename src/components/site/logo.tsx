@@ -10,7 +10,7 @@ export function Logo({
   variant?: "dark" | "light";
 }) {
   return (
-    <Link to="/" className={cn("flex items-center", className)} aria-label="SOS Antinuisibles — accueil">
+    <Link to="/" className={cn("flex items-center", className)} aria-label="SOS Antinuisibles - accueil">
       <img
         src={LOGO_URL}
         alt="Logo SOS Antinuisibles"

@@ -1,6 +1,6 @@
 # Oasis Antinuisibles
 
-PROMPT MAÎTRE — CRÉATION DU SITE SOS ANTINUISIBLES
+PROMPT MAÎTRE - CRÉATION DU SITE SOS ANTINUISIBLES
 
 Agis comme une équipe complète composée d’un directeur artistique, d’un UX/UI designer, d’un développeur web senior, d’un expert en conversion et d’un consultant SEO local spécialisé dans les entreprises de services au Maroc.
 
@@ -392,29 +392,29 @@ Créer une architecture claire et évolutive.
 
 Pages institutionnelles
 
-/ — Accueil
+/ - Accueil
 
-/a-propos/ — À propos
+/a-propos/ - À propos
 
-/services/ — Tous les services
+/services/ - Tous les services
 
-/particuliers/ — Services pour particuliers
+/particuliers/ - Services pour particuliers
 
-/professionnels/ — Services pour professionnels
+/professionnels/ - Services pour professionnels
 
-/restaurants-hotels/ — Restaurants, cafés et hôtels
+/restaurants-hotels/ - Restaurants, cafés et hôtels
 
-/syndics-residences/ — Syndics et résidences
+/syndics-residences/ - Syndics et résidences
 
-/zones-intervention/ — Zones d’intervention
+/zones-intervention/ - Zones d’intervention
 
-/blog/ — Conseils et prévention
+/blog/ - Conseils et prévention
 
-/faq/ — Questions fréquentes
+/faq/ - Questions fréquentes
 
-/contact/ — Contact
+/contact/ - Contact
 
-/demande-devis/ — Demande de devis
+/demande-devis/ - Demande de devis
 
 /politique-confidentialite/
 
@@ -1214,7 +1214,7 @@ latitude ;
 
 longitude.
 
-Les informations NAP — nom, adresse et téléphone — doivent rester cohérentes entre :
+Les informations NAP - nom, adresse et téléphone - doivent rester cohérentes entre :
 
 le site ;
 
@@ -1784,7 +1784,7 @@ like lohgo
 
 ## Development
 
-You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 npm i

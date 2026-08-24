@@ -23,7 +23,7 @@ export const site = {
     youtube: "",
   },
   description:
-    "SOS Antinuisibles accompagne les particuliers et les professionnels à Rabat pour identifier, traiter et prévenir les problèmes de nuisibles.",
+    "SOS Antinuisibles accompagne les particuliers et les professionnels au Maroc - actuellement à Rabat et Agadir - pour identifier, traiter et prévenir les problèmes de nuisibles.",
   /** Set to true when the site is ready to appear in Google. */
   allowSearchIndexing: false,
 } as const;
@@ -35,14 +35,14 @@ export const isFilled = (value?: string): value is string =>
 export type CitySlug = "rabat" | "casablanca" | "marrakech" | "agadir";
 
 /** Add a slug here when that city launches. */
-export const launchedCitySlugs = ["rabat"] as const;
+export const launchedCitySlugs = ["rabat", "agadir"] as const;
 export type LaunchedCitySlug = (typeof launchedCitySlugs)[number];
 
 export const isCityLaunched = (slug: string): slug is LaunchedCitySlug =>
   (launchedCitySlugs as readonly string[]).includes(slug);
 
 /** Visible on zone cards, but pages and contact stay unpublished. */
-export const comingSoonCitySlugs = ["casablanca", "marrakech", "agadir"] as const;
+export const comingSoonCitySlugs = ["casablanca", "marrakech"] as const;
 
 export type CityInfo = {
   slug: CitySlug;
@@ -134,7 +134,7 @@ export const cityInfo: Record<CitySlug, CityInfo> = {
     address: "[ADRESSE AGADIR]",
     postalCode: "[CODE POSTAL AGADIR]",
     hours: "[HORAIRES]",
-    quartiers: "Ouverture prochaine à Agadir et sa périphérie",
+    quartiers: "Talborjt, Founty, Hay Mohammadi, Dakhla, Anza, Tikiouine et les environs d'Agadir",
     mapsUrl: "[LIEN GOOGLE MAPS AGADIR]",
     gbpUrl: "[LIEN GOOGLE BUSINESS PROFILE AGADIR]",
     lat: "[LATITUDE AGADIR]",

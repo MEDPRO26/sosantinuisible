@@ -22,7 +22,7 @@ export type QuoteInput = z.infer<typeof quoteSchema>;
 
 export function quoteMessage(d: QuoteInput) {
   return [
-    "Demande de devis — SOS Antinuisibles",
+    "Demande de devis - SOS Antinuisibles",
     `Nom : ${d.nom}`,
     `Téléphone : ${d.telephone}`,
     d.email ? `Email : ${d.email}` : null,

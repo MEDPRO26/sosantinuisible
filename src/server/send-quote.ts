@@ -21,7 +21,7 @@ export const sendQuoteRequest = createServerFn({ method: "POST" })
       from,
       to,
       ...(data.email ? { replyTo: data.email } : {}),
-      subject: `Devis ${data.ville} — ${data.nuisible} (${data.urgence})`,
+      subject: `Devis ${data.ville} - ${data.nuisible} (${data.urgence})`,
       text,
       html: quoteEmailHtml(data),
     });

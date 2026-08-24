@@ -7,8 +7,8 @@ import { services } from "@/data/services";
 
 const general = [
   {
-    q: "Intervenez-vous en dehors de Rabat ?",
-    a: "Notre équipe couvre actuellement Rabat et sa périphérie proche. Pour une autre ville, contactez-nous afin de vérifier la faisabilité.",
+    q: "Intervenez-vous en dehors de Rabat et Agadir ?",
+    a: "Notre équipe couvre actuellement Rabat et Agadir. Casablanca et Marrakech ouvriront prochainement. Pour une autre ville, contactez-nous afin de vérifier la faisabilité.",
   },
   {
     q: "Comment obtenir un devis ?",

@@ -1,18 +1,21 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { pageMeta, jsonLd, faqLd, breadcrumbLd, localBusinessLd } from "@/lib/seo";
+import { pageMeta, jsonLd, faqLd, breadcrumbLd, localBusinessLd, serviceLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { CityServicePage } from "@/components/site/city-service-page";
 import { FinalCTA, ProcessSteps } from "@/components/site/sections";
 import { WhatsAppButton, CallButton } from "@/components/site/cta-buttons";
 import { cities, cityOnlyPages, type CityContent } from "@/data/cities";
-import { isFilled, launchedCityByPath } from "@/data/site";
+import { isFilled, isCityLaunched, launchedCityByPath } from "@/data/site";
+import { localizedServiceParam, parseLocalizedServicePath } from "@/lib/city-urls";
 import { serviceBySlug } from "@/data/services";
 import rabatImg from "@/assets/deratisation-desinsectisation-appartements-rabat.jpg";
 import casaImg from "@/assets/deratisation-desinsectisation-casablanca.jpg";
+import agadirImg from "@/assets/deratisation-desinsectisation-agadir.webp";
 import inspectionImg from "@/assets/inspection-desinsectisation-cuisine-professionnelle-rabat.jpg";
 
-const images: Record<string, string> = { rabat: rabatImg, casablanca: casaImg };
+const images: Record<string, string> = { rabat: rabatImg, casablanca: casaImg, agadir: agadirImg };
 
 const featuredChecks = [
   "Diagnostic avant traitement",
@@ -22,13 +25,53 @@ const featuredChecks = [
 
 export const Route = createFileRoute("/$city/")({
   loader: ({ params }) => {
-    const slug = launchedCityByPath(params.city);
-    if (!slug) throw notFound();
-    return { city: cities[slug] };
+    const landingSlug = launchedCityByPath(params.city);
+    if (landingSlug) {
+      return { kind: "city" as const, city: cities[landingSlug] };
+    }
+    const localized = parseLocalizedServicePath(params.city);
+    if (localized) {
+      const city = cities[localized.city];
+      const content = city.services[localized.service];
+      if (!content) throw notFound();
+      return {
+        kind: "service" as const,
+        content,
+        info: city.info,
+        service: serviceBySlug(localized.service) ?? null,
+        serviceSlug: localized.service,
+      };
+    }
+    throw notFound();
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Page introuvable" }, { name: "robots", content: "noindex" }] };
+    }
+    if (loaderData.kind === "service") {
+      const c = loaderData.content;
+      const path = `/${params.city}`;
+      return {
+        ...pageMeta({ title: c.title, description: c.description, path }),
+        scripts: [
+          jsonLd(
+            serviceLd({
+              name: c.h1,
+              description: c.description,
+              areaServed: loaderData.info.name,
+              url: path,
+            }),
+          ),
+          jsonLd(faqLd(c.faq)),
+          jsonLd(
+            breadcrumbLd([
+              { name: "Accueil", item: "/" },
+              { name: loaderData.info.name, item: `/${loaderData.info.path}` },
+              { name: c.h1, item: path },
+            ]),
+          ),
+        ],
+      };
     }
     const c = loaderData.city;
     return {
@@ -49,7 +92,21 @@ export const Route = createFileRoute("/$city/")({
 });
 
 function Page() {
-  const c = Route.useLoaderData().city as CityContent;
+  const data = Route.useLoaderData();
+  if (data.kind === "service") {
+    return (
+      <CityServicePage
+        content={data.content}
+        info={data.info}
+        service={data.service}
+        serviceSlug={data.serviceSlug}
+      />
+    );
+  }
+  return <CityLanding city={data.city} />;
+}
+
+function CityLanding({ city: c }: { city: CityContent }) {
   const slug = c.info.slug;
   const featuredSlugs = ["deratisation", "desinsectisation", "desinfection"];
   const otherSlugs = Object.keys(c.services).filter((s) => !featuredSlugs.includes(s));
@@ -78,11 +135,20 @@ function Page() {
             {c.intro[0]}
           </p>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            <CallButton
-              city={c.info}
-              label={c.info.phone}
-              className="bg-navy text-navy-foreground hover:bg-navy/90"
-            />
+            {isFilled(c.info.phone) ? (
+              <CallButton
+                city={c.info}
+                label={c.info.phone}
+                className="bg-navy text-navy-foreground hover:bg-navy/90"
+              />
+            ) : (
+              <Link
+                to="/demande-devis"
+                className="inline-flex items-center justify-center rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
+              >
+                Demander un devis
+              </Link>
+            )}
             <WhatsAppButton city={c.info} label="WhatsApp" />
           </div>
           <p className="mt-5 text-sm font-medium text-navy">
@@ -120,8 +186,8 @@ function Page() {
           </p>
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             <Link
-              to="/$city/$service"
-              params={{ city: slug, service: "deratisation" }}
+              to="/$city"
+              params={{ city: localizedServiceParam("deratisation", slug) }}
               className="rounded-2xl border border-border bg-card p-6 shadow-card hover:shadow-lift"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-orange/10">
@@ -150,8 +216,8 @@ function Page() {
                 {serviceBySlug("desinsectisation")?.short}
               </p>
               <Link
-                to="/$city/$service"
-                params={{ city: slug, service: "desinsectisation" }}
+                to="/$city"
+                params={{ city: localizedServiceParam("desinsectisation", slug) }}
                 className="mt-6 inline-flex rounded-lg bg-white px-5 py-3 text-sm font-semibold text-navy"
               >
                 Commander une intervention
@@ -159,8 +225,8 @@ function Page() {
             </div>
 
             <Link
-              to="/$city/$service"
-              params={{ city: slug, service: "desinfection" }}
+              to="/$city"
+              params={{ city: localizedServiceParam("desinfection", slug) }}
               className="overflow-hidden rounded-2xl border border-border bg-card shadow-card hover:shadow-lift"
             >
               <div className="p-6">
@@ -256,10 +322,14 @@ function Page() {
             <h3 className="mt-6 text-base font-bold text-navy">Zones desservies</h3>
             <p className="mt-2 text-sm text-muted-foreground">{c.info.quartiers}</p>
             <p className="mt-4 text-sm text-muted-foreground">
-              Téléphone {c.info.name} : <strong className="text-navy">{c.info.phone}</strong>
+              {isFilled(c.info.phone) ? (
+                <>
+                  Téléphone {c.info.name} : <strong className="text-navy">{c.info.phone}</strong>
+                </>
+              ) : null}
               {isFilled(c.info.address) ? (
                 <>
-                  <br />
+                  {isFilled(c.info.phone) ? <br /> : null}
                   Adresse : {c.info.address}
                 </>
               ) : null}
@@ -285,12 +355,12 @@ function Page() {
                 return (
                   <Link
                     key={s}
-                    to="/$city/$service"
-                    params={{ city: slug, service: s }}
+                    to="/$city"
+                    params={{ city: localizedServiceParam(s, slug) }}
                     className="rounded-xl border border-border bg-card p-5 shadow-card hover:shadow-lift"
                   >
                     <h3 className="text-base font-bold text-navy">
-                      {label} <span className="text-local">— {c.info.name}</span>
+                      {label} <span className="text-local">- {c.info.name}</span>
                     </h3>
                     <p className="mt-2 text-sm text-muted-foreground">{short}</p>
                   </Link>
@@ -314,20 +384,29 @@ function Page() {
                 Décrivez votre situation ou envoyez une photo du nuisible. Notre équipe à{" "}
                 {c.info.name} vous oriente vers le bon service.
               </p>
-              <a
-                href={c.info.phoneHref}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
-              >
-                <Phone className="h-4 w-4" aria-hidden />
-                Appeler un expert
-              </a>
+              {isFilled(c.info.phoneHref) ? (
+                <a
+                  href={c.info.phoneHref}
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
+                >
+                  <Phone className="h-4 w-4" aria-hidden />
+                  Appeler un expert
+                </a>
+              ) : (
+                <Link
+                  to="/demande-devis"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 text-sm font-semibold text-orange-foreground"
+                >
+                  Demander un devis
+                </Link>
+              )}
             </div>
           </div>
           <FaqAccordion items={c.faq} />
         </div>
       </section>
 
-      <FinalCTA city={slug} />
+      <FinalCTA city={isCityLaunched(c.info.slug) ? c.info.slug : undefined} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Faq } from "./services";
-import { cityInfo, isCityLaunched, type CityInfo } from "./site";
+import { cityInfo, isCityLaunched, type CityInfo, type LaunchedCitySlug } from "./site";
 
 export type CityServiceContent = {
   h1: string;
@@ -40,7 +40,7 @@ const casaOrder: CityServiceContent["order"] = [
   "zones",
 ];
 
-export const cities: Record<"rabat" | "casablanca", CityContent> = {
+const cityDraft: Record<"rabat" | "casablanca", CityContent> = {
   rabat: {
     info: cityInfo.rabat,
     title: "SOS Antinuisibles Rabat | Dératisation et désinsectisation",
@@ -743,10 +743,103 @@ export const cities: Record<"rabat" | "casablanca", CityContent> = {
   },
 };
 
-export const citySlugs = ["rabat", "casablanca"] as const;
+function relocateServices(source: CityContent["services"], fromCity: string, toCity: string) {
+  return JSON.parse(
+    JSON.stringify(source)
+      .replaceAll(fromCity, toCity)
+      .replaceAll("par téléphone au 0680015903 ou sur WhatsApp", "via le formulaire de devis ou WhatsApp")
+      .replaceAll("au 0680015903", ""),
+  ) as CityContent["services"];
+}
 
-export const isCitySlug = (slug: string): slug is "rabat" | "casablanca" =>
-  isCityLaunched(slug);
+const agadir: CityContent = {
+  info: cityInfo.agadir,
+  title: "SOS Antinuisibles Agadir | Dératisation et désinsectisation",
+  description:
+    "Entreprise de lutte contre les nuisibles à Agadir : dératisation, désinsectisation et désinfection pour particuliers, commerces, hôtels et syndics. Devis sur demande.",
+  h1: "Dératisation, désinsectisation et désinfection à Agadir",
+  intro: [
+    "SOS Antinuisibles Agadir intervient auprès des particuliers et des professionnels du Grand Agadir pour identifier un nuisible, proposer un traitement adapté et mettre en place des mesures de prévention.",
+    "Agadir mêle immeubles du centre, villas, résidences touristiques, hôtels et commerces de proximité. L'humidité côtière, les cuisines professionnelles et les parties communes des résidences demandent une approche adaptée à chaque bâtiment.",
+    "Vous pouvez décrire votre situation via le formulaire de devis ou envoyer une photo du nuisible : notre équipe vous oriente vers le service correspondant et organise l'intervention.",
+  ],
+  contexteLocal: [
+    {
+      title: "Hôtels et résidences touristiques",
+      text: "Les établissements d'hébergement demandent des interventions discrètes, planifiées entre deux occupations ou hors des heures d'arrivée. Cuisines, chambres et locaux techniques sont traités séparément.",
+    },
+    {
+      title: "Centre-ville et Talborjt",
+      text: "Les immeubles mitoyens et les commerces alimentaires du centre facilitent la circulation des cafards et des rongeurs. Un traitement cohérent avec les parties communes donne de meilleurs résultats.",
+    },
+    {
+      title: "Villas, Founty et zones résidentielles",
+      text: "Jardins, terrasses et locaux poubelles offrent des points d'entrée et des gîtes pour moustiques, fourmis et rongeurs. L'inspection porte aussi sur les abords du bâtiment.",
+    },
+    {
+      title: "Restaurants, cafés et commerces",
+      text: "Les cuisines, réserves et zones de livraison nécessitent des créneaux adaptés à l'activité, avec des consignes claires pour la réouverture.",
+    },
+  ],
+  publics: [
+    "Particuliers : maisons, appartements et villas",
+    "Syndics et résidences",
+    "Restaurants, cafés et hôtels",
+    "Commerces et bureaux",
+    "Établissements professionnels et entrepôts",
+  ],
+  quartiersList: [
+    { name: "Talborjt", note: "Centre et commerces" },
+    { name: "Founty", note: "Villas et résidences" },
+    { name: "Hay Mohammadi", note: "Quartier résidentiel" },
+    { name: "Dakhla", note: "Secteur urbain" },
+    { name: "Anza", note: "Littoral nord" },
+    { name: "Tikiouine", note: "Périphérie" },
+  ],
+  faq: [
+    {
+      q: "Quels types de nuisibles traitez-vous à Agadir ?",
+      a: "Rats, souris, cafards, punaises de lit, fourmis, moustiques, termites et pigeons, ainsi que d'autres situations après identification sur place.",
+    },
+    {
+      q: "Les produits utilisés sont-ils dangereux pour les enfants ?",
+      a: "Les produits utilisés sont homologués et appliqués par des techniciens formés, avec des consignes précises avant et après intervention.",
+    },
+    {
+      q: "Intervenez-vous partout à Agadir ?",
+      a: "Nos interventions couvrent Agadir et ses environs, notamment Talborjt, Founty, Hay Mohammadi, Dakhla, Anza et Tikiouine.",
+    },
+    {
+      q: "Proposez-vous des contrats périodiques pour les entreprises ?",
+      a: "Oui, avec une fréquence définie selon l'activité, la surface et l'historique du site.",
+    },
+    {
+      q: "Comment obtenir un devis à Agadir ?",
+      a: "Décrivez votre situation via le formulaire de devis ou envoyez une photo du nuisible. Notre équipe vous oriente vers le service adapté.",
+    },
+    {
+      q: "Travaillez-vous avec les syndics d'immeubles ?",
+      a: "Oui. Pour une résidence, l'intervention est préparée avec le syndic afin de traiter les parties communes et les logements concernés de façon cohérente.",
+    },
+    {
+      q: "Puis-je envoyer une photo avant l'intervention ?",
+      a: "Oui, c'est même recommandé : une photo nette du nuisible ou des traces observées permet une première orientation avant l'inspection.",
+    },
+    {
+      q: "Intervenez-vous dans les restaurants et hôtels d'Agadir ?",
+      a: "Oui, avec des interventions planifiées selon les horaires de service et un suivi possible sous forme de contrat périodique.",
+    },
+  ],
+  services: relocateServices(cityDraft.rabat.services, "Rabat", "Agadir"),
+};
+
+export const cities: Record<"rabat" | "casablanca" | "agadir", CityContent> = {
+  ...cityDraft,
+  agadir,
+};
+
+export const isCitySlug = (slug: string): slug is LaunchedCitySlug =>
+  isCityLaunched(slug) && slug in cities;
 
 /** Libellés des pages locales spécifiques (hors catalogue de services). */
 export const cityOnlyPages: Record<string, { name: string; short: string }> = {

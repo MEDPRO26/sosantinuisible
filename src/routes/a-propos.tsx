@@ -207,8 +207,8 @@ function Page() {
         <div className="container-page">
           <h2 className="text-2xl font-bold text-navy sm:text-3xl">Où nous intervenons</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Notre équipe est actuellement basée à Rabat. Des agences à Casablanca, Marrakech et
-            Agadir ouvriront prochainement.
+            Notre équipe intervient à Rabat et Agadir. Des agences à Casablanca et Marrakech
+            ouvriront prochainement.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cityList.map((c) => (
@@ -221,7 +221,9 @@ function Page() {
                 <p className="text-xs font-bold uppercase tracking-wide text-local">En activité</p>
                 <h3 className="mt-2 text-lg font-bold text-navy">{c.name}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{c.quartiers}</p>
-                <p className="mt-3 text-sm font-semibold text-orange">{c.phone}</p>
+                <p className="mt-3 text-sm font-semibold text-orange">
+                  {c.phone || "Devis sur demande"}
+                </p>
               </Link>
             ))}
             {comingSoonCities.map((c) => (
