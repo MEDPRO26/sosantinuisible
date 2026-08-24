@@ -58,13 +58,13 @@ export function Header() {
           scrolled ? "py-1.5 shadow-card" : "py-3",
         )}
       >
-        <div className="container-page flex items-center justify-between gap-4">
-          <Logo />
+        <div className="container-page flex items-center justify-between gap-3">
+          <Logo compact />
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+          <nav className="hidden min-w-0 items-center lg:flex" aria-label="Navigation principale">
             <Link
               to="/"
-              className="rounded-md px-3 py-2 text-sm font-medium text-navy hover:bg-secondary"
+              className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-navy hover:bg-secondary"
               activeProps={{ className: "bg-secondary" }}
               activeOptions={{ exact: true }}
             >
@@ -77,7 +77,7 @@ export function Header() {
             >
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-navy hover:bg-secondary"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-navy hover:bg-secondary"
               >
                 Services <ChevronDown className="h-3.5 w-3.5" aria-hidden />
               </Link>
@@ -101,7 +101,7 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="rounded-md px-3 py-2 text-sm font-medium text-navy hover:bg-secondary"
+                className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-navy hover:bg-secondary"
                 activeProps={{ className: "bg-secondary" }}
               >
                 {item.label}
@@ -134,10 +134,13 @@ export function Header() {
                 ))}
               </select>
             </div>
-            <WhatsAppButton className="h-10 px-3" />
+            <WhatsAppButton
+              label="WhatsApp"
+              className="h-10 shrink-0 whitespace-nowrap px-3.5 py-0"
+            />
             <Link
               to="/demande-devis"
-              className="inline-flex h-10 items-center rounded-lg bg-orange px-4 text-sm font-semibold text-orange-foreground hover:bg-orange/90"
+              className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-lg bg-orange px-4 text-sm font-semibold text-orange-foreground hover:bg-orange/90"
             >
               Demander un devis
             </Link>
