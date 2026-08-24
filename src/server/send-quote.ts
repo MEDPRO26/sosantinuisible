@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { quoteEmailHtml } from "@/lib/quote-email";
 import { quoteMessage, quoteSchema } from "@/lib/quote-schema";
 
 export const sendQuoteRequest = createServerFn({ method: "POST" })
@@ -22,7 +23,7 @@ export const sendQuoteRequest = createServerFn({ method: "POST" })
       ...(data.email ? { replyTo: data.email } : {}),
       subject: `Devis ${data.ville} — ${data.nuisible} (${data.urgence})`,
       text,
-      html: `<pre style="font-family:ui-sans-serif,system-ui,sans-serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
+      html: quoteEmailHtml(data),
     });
 
     if (error) {
@@ -32,11 +33,3 @@ export const sendQuoteRequest = createServerFn({ method: "POST" })
 
     return { ok: true as const };
   });
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
