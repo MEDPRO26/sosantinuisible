@@ -67,7 +67,8 @@ function Home() {
               Maroc
             </p>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              Dératisation, désinsectisation et désinfection au Maroc
+              <span className="text-orange">SOS Antinuisibles</span>
+              {" Dératisation, désinsectisation et désinfection au Maroc"}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-navy-foreground/80">
               {site.description}

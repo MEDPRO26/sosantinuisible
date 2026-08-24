@@ -46,7 +46,7 @@ const cityDraft: Record<"rabat" | "casablanca", CityContent> = {
     title: "SOS Antinuisibles Rabat | Dératisation et désinsectisation",
     description:
       "Entreprise de lutte contre les nuisibles à Rabat : dératisation, désinsectisation et désinfection pour particuliers, commerces, hôtels et syndics. Devis sur demande.",
-    h1: "Dératisation, désinsectisation et désinfection à Rabat",
+    h1: "SOS Antinuisibles Dératisation, désinsectisation et désinfection à Rabat",
     intro: [
       "SOS Antinuisibles Rabat intervient auprès des particuliers et des professionnels de la capitale pour identifier un nuisible, proposer un traitement adapté et mettre en place des mesures de prévention.",
       "Rabat mêle quartiers administratifs, immeubles récents, maisons anciennes de la médina et résidences avec espaces verts. Chaque configuration de bâtiment impose une approche différente : les points d'entrée d'une villa avec jardin ne ressemblent pas à ceux d'un appartement mitoyen ou d'une cuisine de restaurant.",
@@ -408,7 +408,7 @@ const cityDraft: Record<"rabat" | "casablanca", CityContent> = {
     title: "SOS Antinuisibles Casablanca | Traitement des nuisibles",
     description:
       "Entreprise de lutte contre les nuisibles à Casablanca : dératisation, désinsectisation, désinfection pour logements, commerces, restaurants et entreprises.",
-    h1: "Entreprise de lutte contre les nuisibles à Casablanca",
+    h1: "SOS Antinuisibles Entreprise de lutte contre les nuisibles à Casablanca",
     intro: [
       "SOS Antinuisibles Casablanca intervient auprès des particuliers, des commerces et des entreprises de la métropole économique du Maroc pour traiter et prévenir les problèmes de nuisibles.",
       "Casablanca concentre une forte densité d'immeubles, de commerces alimentaires, de restaurants, d'entrepôts et de sites industriels. Cette densité, associée à un climat humide, favorise la circulation des rongeurs et des insectes entre bâtiments voisins.",
@@ -757,7 +757,7 @@ const agadir: CityContent = {
   title: "SOS Antinuisibles Agadir | Dératisation et désinsectisation",
   description:
     "Entreprise de lutte contre les nuisibles à Agadir : dératisation, désinsectisation et désinfection pour particuliers, commerces, hôtels et syndics. Devis sur demande.",
-  h1: "Dératisation, désinsectisation et désinfection à Agadir",
+  h1: "SOS Antinuisibles Dératisation, désinsectisation et désinfection à Agadir",
   intro: [
     "SOS Antinuisibles Agadir intervient auprès des particuliers et des professionnels du Grand Agadir pour identifier un nuisible, proposer un traitement adapté et mettre en place des mesures de prévention.",
     "Agadir mêle immeubles du centre, villas, résidences touristiques, hôtels et commerces de proximité. L'humidité côtière, les cuisines professionnelles et les parties communes des résidences demandent une approche adaptée à chaque bâtiment.",
@@ -815,7 +815,7 @@ const agadir: CityContent = {
     },
     {
       q: "Comment obtenir un devis à Agadir ?",
-      a: "Décrivez votre situation via le formulaire de devis ou envoyez une photo du nuisible. Notre équipe vous oriente vers le service adapté.",
+      a: "Décrivez votre situation via le formulaire de devis, par téléphone au 0755806923 ou sur WhatsApp avec une photo du nuisible.",
     },
     {
       q: "Travaillez-vous avec les syndics d'immeubles ?",

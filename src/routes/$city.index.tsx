@@ -124,8 +124,20 @@ function CityLanding({ city: c }: { city: CityContent }) {
           <h1 className="mt-4 text-3xl font-extrabold leading-tight text-navy sm:text-4xl lg:text-5xl">
             {c.h1.endsWith(cityName) ? (
               <>
-                {c.h1.slice(0, -cityName.length)}
+                {c.h1.startsWith("SOS Antinuisibles") ? (
+                  <>
+                    <span className="text-orange">SOS Antinuisibles</span>
+                    {c.h1.slice("SOS Antinuisibles".length, -cityName.length)}
+                  </>
+                ) : (
+                  c.h1.slice(0, -cityName.length)
+                )}
                 <span className="text-orange">{cityName}</span>
+              </>
+            ) : c.h1.startsWith("SOS Antinuisibles") ? (
+              <>
+                <span className="text-orange">SOS Antinuisibles</span>
+                {c.h1.slice("SOS Antinuisibles".length)}
               </>
             ) : (
               c.h1
