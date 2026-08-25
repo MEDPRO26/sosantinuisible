@@ -1,13 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { pageMeta, jsonLd, faqLd, breadcrumbLd, localBusinessLd, serviceLd } from "@/lib/seo";
+import { pageMeta, jsonLd, faqLd, breadcrumbLd, localBusinessLd, serviceLd, SITE_ORIGIN } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { CityServicePage } from "@/components/site/city-service-page";
 import { FinalCTA, ProcessSteps } from "@/components/site/sections";
 import { WhatsAppButton, CallButton } from "@/components/site/cta-buttons";
 import { cities, cityOnlyPages, type CityContent } from "@/data/cities";
-import { isFilled, isCityLaunched, launchedCityByPath } from "@/data/site";
+import { formatCityAddress, isFilled, isCityLaunched, launchedCityByPath } from "@/data/site";
 import { localizedServiceParam, parseLocalizedServicePath } from "@/lib/city-urls";
 import { serviceBySlug } from "@/data/services";
 import rabatImg from "@/assets/deratisation-desinsectisation-appartements-rabat.jpg";
@@ -54,12 +54,14 @@ export const Route = createFileRoute("/$city/")({
       return {
         ...pageMeta({ title: c.title, description: c.description, path }),
         scripts: [
+          jsonLd(localBusinessLd(loaderData.info, `/${loaderData.info.path}`)),
           jsonLd(
             serviceLd({
               name: c.h1,
               description: c.description,
               areaServed: loaderData.info.name,
               url: path,
+              providerId: `${SITE_ORIGIN}/#${loaderData.info.slug}`,
             }),
           ),
           jsonLd(faqLd(c.faq)),
@@ -342,7 +344,7 @@ function CityLanding({ city: c }: { city: CityContent }) {
               {isFilled(c.info.address) ? (
                 <>
                   {isFilled(c.info.phone) ? <br /> : null}
-                  Adresse : {c.info.address}
+                  Adresse : {formatCityAddress(c.info)}
                 </>
               ) : null}
               {isFilled(c.info.hours) ? (

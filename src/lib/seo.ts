@@ -106,6 +106,9 @@ export function organizationLd() {
     ...(social.length ? { sameAs: social } : {}),
     areaServed: cityList.map((c) => ({ "@type": "City", name: c.name })),
     knowsLanguage: ["fr", "ar"],
+    department: cityList
+      .filter((c) => Boolean(telSchema(c.phoneHref)))
+      .map((c) => localBusinessLd(c, `/${c.path}`, { nested: true })),
     contactPoint: cityList
       .filter((c) => telSchema(c.phoneHref))
       .map((c) => ({
@@ -173,11 +176,13 @@ export function serviceLd({
   description,
   areaServed,
   url,
+  providerId,
 }: {
   name: string;
   description: string;
   areaServed: string | string[];
   url: string;
+  providerId?: string;
 }) {
   const areas = (Array.isArray(areaServed) ? areaServed : [areaServed]).map((city) => ({
     "@type": "City",
@@ -190,36 +195,52 @@ export function serviceLd({
     serviceType: name,
     description,
     url: absoluteUrl(url),
-    provider: { "@id": ORG_ID },
+    provider: { "@id": providerId ?? ORG_ID },
     areaServed: areas.length === 1 ? areas[0] : areas,
     ...(isFilled(site.priceRange) ? { offers: { "@type": "Offer", priceRange: site.priceRange } } : {}),
   };
 }
 
-export function localBusinessLd(city: CityInfo, path: string) {
+export function localBusinessLd(city: CityInfo, path: string, options?: { nested?: boolean }) {
   const telephone = telSchema(city.phoneHref);
   const url = absoluteUrl(path);
   const logo = absoluteUrl(LOGO_URL);
   const email = isFilled(site.email) ? site.email : undefined;
   const social = [isFilled(city.gbpUrl) ? city.gbpUrl : "", ...sameAs()].filter(Boolean);
 
+  const displayName = isFilled(city.gbpName) ? city.gbpName : `${SITE_NAME} ${city.name}`;
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${SITE_ORIGIN}/#${city.slug}`,
-    name: `${SITE_NAME} ${city.name}`,
-    description: `Lutte contre les nuisibles à ${city.name} : dératisation, désinsectisation et désinfection.`,
+    name: displayName,
+    ...(isFilled(city.gbpName) ? { alternateName: `${SITE_NAME} ${city.name}` } : {}),
+    description: `Lutte contre les nuisibles à ${city.name} : dératisation, désinsectisation et désinfection. مكافحة الحشرات`,
     url,
     image: logo,
     logo,
     parentOrganization: { "@id": ORG_ID },
     areaServed: { "@type": "City", name: city.name },
+    knowsLanguage: ["fr", "ar"],
     ...(telephone ? { telephone } : {}),
     ...(email ? { email } : {}),
     ...(isFilled(site.priceRange) ? { priceRange: site.priceRange } : {}),
     ...(social.length ? { sameAs: social } : {}),
-    ...(isFilled(city.hours) ? { openingHours: city.hours } : {}),
   };
+
+  if (isFilled(city.hours)) {
+    if (/24h\/24|24\/7|24h/i.test(city.hours)) {
+      schema.openingHours = "Mo-Su 00:00-23:59";
+      schema.openingHoursSpecification = {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "00:00",
+        closes: "23:59",
+      };
+    } else {
+      schema.openingHours = city.hours;
+    }
+  }
 
   if (isFilled(city.address)) {
     schema.address = {
@@ -241,6 +262,11 @@ export function localBusinessLd(city: CityInfo, path: string) {
 
   if (isFilled(city.mapsUrl) || isFilled(city.gbpUrl)) {
     schema.hasMap = isFilled(city.mapsUrl) ? city.mapsUrl : city.gbpUrl;
+  }
+
+  if (options?.nested) {
+    const { ["@context"]: _context, ...nested } = schema;
+    return nested;
   }
 
   return schema;

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { pageMeta, jsonLd, breadcrumbLd, contactPageLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { QuoteForm } from "@/components/site/quote-form";
-import { cityList, isFilled, site } from "@/data/site";
+import { cityList, formatCityAddress, isFilled, site } from "@/data/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -66,7 +66,7 @@ function Page() {
                   ) : (
                     <li>Devis sur demande via le formulaire.</li>
                   )}
-                  {isFilled(c.address) ? <li>Adresse : {c.address}</li> : null}
+                  {isFilled(c.address) ? <li>Adresse : {formatCityAddress(c)}</li> : null}
                   {isFilled(c.hours) ? <li>Horaires : {c.hours}</li> : null}
                   <li>Zones : {c.quartiers}</li>
                   {isFilled(c.mapsUrl) ? <li>Google Maps : {c.mapsUrl}</li> : null}

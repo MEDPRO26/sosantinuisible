@@ -25,7 +25,7 @@ export const site = {
   description:
     "SOS Antinuisibles accompagne les particuliers et les professionnels au Maroc - actuellement à Rabat et Agadir - pour identifier, traiter et prévenir les problèmes de nuisibles.",
   /** Set to true when the site is ready to appear in Google. */
-  allowSearchIndexing: false,
+  allowSearchIndexing: true,
 } as const;
 
 /** True when a field has a real value, not a [PLACEHOLDER]. */
@@ -59,8 +59,16 @@ export type CityInfo = {
   quartiers: string;
   mapsUrl: string;
   gbpUrl: string;
+  /** Exact Google Business Profile name, if different from "SOS Antinuisibles {city}". */
+  gbpName?: string;
   lat: string;
   lng: string;
+};
+
+export const formatCityAddress = (city: Pick<CityInfo, "address" | "name" | "postalCode">) => {
+  if (!isFilled(city.address)) return "";
+  const locality = isFilled(city.postalCode) ? `${city.name} ${city.postalCode}` : city.name;
+  return `${city.address}, ${locality}, Maroc`;
 };
 
 const cityPagePath = (slug: CitySlug) =>
@@ -131,12 +139,14 @@ export const cityInfo: Record<CitySlug, CityInfo> = {
     phoneHref: "tel:+212755806923",
     whatsapp: "212755806923",
     whatsappHref: waLink("212755806923", "Agadir"),
-    address: "[ADRESSE AGADIR]",
-    postalCode: "[CODE POSTAL AGADIR]",
-    hours: "[HORAIRES]",
+    address: "Mokhtar SOUSSI II",
+    postalCode: "80000",
+    hours: "24h/24, 7j/7",
     quartiers: "Talborjt, Founty, Hay Mohammadi, Dakhla, Anza, Tikiouine et les environs d'Agadir",
     mapsUrl: "[LIEN GOOGLE MAPS AGADIR]",
     gbpUrl: "[LIEN GOOGLE BUSINESS PROFILE AGADIR]",
+    gbpName:
+      "SOS Antinuisibles | Dératisation, désinsectisation et désinfection | مكافحة الحشرات",
     lat: "[LATITUDE AGADIR]",
     lng: "[LONGITUDE AGADIR]",
   },

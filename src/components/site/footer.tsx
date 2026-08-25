@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, MessageCircle, Mail, Clock, MapPin } from "lucide-react";
-import { LOGO_URL, cityList, isFilled, site } from "@/data/site";
+import { LOGO_URL, cityList, formatCityAddress, isFilled, site } from "@/data/site";
 import { services } from "@/data/services";
 import { ServiceLink } from "@/components/site/service-link";
 import { localizedServiceParam } from "@/lib/city-urls";
@@ -34,6 +34,9 @@ export function Footer() {
             </Link>
             <Link to="/actualite" className="text-sm font-semibold text-navy-foreground hover:text-orange">
               Actualité
+            </Link>
+            <Link to="/plan-du-site" className="text-sm font-semibold text-navy-foreground hover:text-orange">
+              Plan du site
             </Link>
           </p>
           {isFilled(site.email) ? (
@@ -89,7 +92,7 @@ export function Footer() {
               ) : null}
               {isFilled(c.address) ? (
                 <li className="inline-flex items-start gap-2">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {c.address}
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {formatCityAddress(c)}
                 </li>
               ) : null}
               {isFilled(c.hours) ? (
