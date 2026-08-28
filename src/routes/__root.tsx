@@ -108,6 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png?v=2", type: "image/png", sizes: "64x64" },
       { rel: "icon", href: "/favicon.webp?v=2", type: "image/webp", sizes: "640x640" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2" },
+      { rel: "describedby", href: "/llms.txt" },
     ],
     scripts: [jsonLd(organizationLd())],
   }),

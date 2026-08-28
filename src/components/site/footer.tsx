@@ -144,6 +144,17 @@ export function Footer() {
       <div className="container-page mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-navy-foreground/70 sm:flex-row sm:items-center sm:justify-between">
         <p>
           © {new Date().getFullYear()} SOS Antinuisibles - {site.domain}
+          <span className="mx-1.5" aria-hidden>
+            ·
+          </span>
+          <a
+            href="https://www.itagroupe.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-orange"
+          >
+            Créé par ITA Groupe
+          </a>
         </p>
         <ul className="flex flex-wrap gap-4">
           {legal.map((l) => (

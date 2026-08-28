@@ -18,6 +18,7 @@ import { Route as PolitiqueConfidentialiteRouteImport } from './routes/politique
 import { Route as PlanDuSiteRouteImport } from './routes/plan-du-site'
 import { Route as ParticuliersRouteImport } from './routes/particuliers'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DemandeDevisRouteImport } from './routes/demande-devis'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -75,6 +76,11 @@ const ParticuliersRoute = ParticuliersRouteImport.update({
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/demande-devis': typeof DemandeDevisRoute
   '/faq': typeof FaqRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/particuliers': typeof ParticuliersRoute
   '/plan-du-site': typeof PlanDuSiteRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/demande-devis': typeof DemandeDevisRoute
   '/faq': typeof FaqRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/particuliers': typeof ParticuliersRoute
   '/plan-du-site': typeof PlanDuSiteRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/demande-devis': typeof DemandeDevisRoute
   '/faq': typeof FaqRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/particuliers': typeof ParticuliersRoute
   '/plan-du-site': typeof PlanDuSiteRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demande-devis'
     | '/faq'
+    | '/llms.txt'
     | '/mentions-legales'
     | '/particuliers'
     | '/plan-du-site'
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demande-devis'
     | '/faq'
+    | '/llms.txt'
     | '/mentions-legales'
     | '/particuliers'
     | '/plan-du-site'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/demande-devis'
     | '/faq'
+    | '/llms.txt'
     | '/mentions-legales'
     | '/particuliers'
     | '/plan-du-site'
@@ -287,6 +299,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DemandeDevisRoute: typeof DemandeDevisRoute
   FaqRoute: typeof FaqRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   ParticuliersRoute: typeof ParticuliersRoute
   PlanDuSiteRoute: typeof PlanDuSiteRoute
@@ -367,6 +380,13 @@ declare module '@tanstack/react-router' {
       path: '/mentions-legales'
       fullPath: '/mentions-legales'
       preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -463,6 +483,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DemandeDevisRoute: DemandeDevisRoute,
   FaqRoute: FaqRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   ParticuliersRoute: ParticuliersRoute,
   PlanDuSiteRoute: PlanDuSiteRoute,
